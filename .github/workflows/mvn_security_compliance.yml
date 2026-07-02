@@ -200,7 +200,7 @@ jobs:
 
       - name: "Create Fixes from Static Findings"
         id: convert
-        uses: Veracode/veracode-fix@main
+        uses: stuartsessions/veracode-fix@main
         continue-on-error: true
         with:
           inputFile: filtered_results.json
