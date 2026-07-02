@@ -209,8 +209,10 @@ jobs:
           files: all
           cwe: '80,89,113,117,159,209,327,331,404,597,611'
           prComment: true
+          createPR: true
+          codeSuggestion: true
           fixType: batch
-          debug: true
+          debug: false
         # with:
         #   inputFile: filtered_results.json
         #   vid: ${{ secrets.VERACODE_API_KEY_ID }}
