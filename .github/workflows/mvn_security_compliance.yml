@@ -77,8 +77,8 @@ jobs:
       - name: "Validate SCA Token"
         shell: bash
         run: |
-          if [ -z "${{ secrets.VERACODE_SCA_TOKEN }}" ]; then
-            echo "::error::VERACODE_SCA_TOKEN secret is not set."
+          if [ -z "${{ secrets.VERACODE_AGENT_TOKEN }}" ]; then
+            echo "::error::VERACODE_AGENT_TOKEN secret is not set."
             exit 1
           fi
 
@@ -86,7 +86,7 @@ jobs:
         id: sca_scan
         shell: bash
         env:
-          SRCCLR_API_TOKEN: ${{ secrets.VERACODE_SCA_TOKEN }}
+          SRCCLR_API_TOKEN: ${{ secrets.VERACODE_AGENT_TOKEN }}
         run: |
           set -o pipefail
           curl -sSL https://download.sourceclear.com/ci.sh | sh -s -- scan \
@@ -154,8 +154,8 @@ jobs:
         id: pipeline_scan
         run: |
           java -jar pipeline-scan.jar \
-            --veracode_api_id "${{ secrets.VERACODE_API_KEY_ID }}" \
-            --veracode_api_key "${{ secrets.VERACODE_API_KEY_SECRET }}" \
+            --veracode_api_id "${{ secrets.VERACODE_API_ID }}" \
+            --veracode_api_key "${{ secrets.VERACODE_API_KEY }}" \
             --file "app/target/verademo.war" \
             --fail_on_severity="Very High, High" \
             --issue_details true \
